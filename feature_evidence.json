@@ -1,0 +1,142 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-car-inventory-browsing-interface-displaying-jdm-cars-available-for-import-from-japan-with-card-based-layout-showing-car-images-make-model-year-price-in-usd-and-mileage",
+      "featureTitle": "Create a car inventory browsing interface displaying JDM cars available for import from Japan with card-based layout showing car images, make, model, year, price in USD, and mileage",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CarCard.tsx",
+        "frontend/src/pages/InventoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-car-detail-view-showing-comprehensive-information-including-high-resolution-photos-specifications-engine-transmission-drivetrain-condition-report-and-import-estimate-breakdown",
+      "featureTitle": "Implement car detail view showing comprehensive information including high-resolution photos, specifications (engine, transmission, drivetrain), condition report, and import estimate breakdown",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ImageGallery.tsx",
+        "frontend/src/components/ImportCostBreakdown.tsx",
+        "frontend/src/components/SpecificationList.tsx",
+        "frontend/src/pages/CarDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-order-placement-functionality-allowing-users-to-submit-purchase-requests-for-a-selected-car-including-buyer-contact-information-name-email-phone-shipping-address",
+      "featureTitle": "Implement order placement functionality allowing users to submit purchase requests for a selected car including buyer contact information (name, email, phone, shipping address)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/OrderForm.tsx",
+        "frontend/src/pages/CarDetailPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-order-management-interface-showing-list-of-submitted-orders-with-status-tracking-pending-confirmed-in-transit-delivered-and-order-details",
+      "featureTitle": "Create order management interface showing list of submitted orders with status tracking (pending, confirmed, in transit, delivered) and order details",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/OrderCard.tsx",
+        "frontend/src/components/OrderStatusBadge.tsx",
+        "frontend/src/pages/OrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-search-and-filter-functionality-for-car-inventory-allowing-users-to-filter-by-make-model-year-range-price-range-and-sort-by-price-or-year",
+      "featureTitle": "Implement search and filter functionality for car inventory allowing users to filter by make, model, year range, price range, and sort by price or year",
+      "files": [
+        "frontend/src/components/CarFilters.tsx",
+        "frontend/src/pages/InventoryPage.tsx",
+        "frontend/src/utils/carSorting.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-inspired-by-japanese-automotive-culture-with-bold-typography-dynamic-layouts-and-a-color-palette-that-evokes-precision-and-performance-avoid-blue-and-purple-ensuring-consistency-across-all-pages",
+      "featureTitle": "Design a cohesive visual theme inspired by Japanese automotive culture with bold typography, dynamic layouts, and a color palette that evokes precision and performance (avoid blue and purple), ensuring consistency across all pages",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes (home, inventory, car detail, orders, order confirmation) and wrapping with ThemeProvider and Layout component.",
+  "frontend/src/components/Layout.tsx": "Main layout component with sticky header navigation, logo, authentication controls, mobile menu, and footer with branding and attribution links.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero banner, feature highlights (authenticity, import service, quality guarantee), and call-to-action sections promoting the JDM car inventory.",
+  "frontend/src/pages/InventoryPage.tsx": "Car inventory browsing page with filtering controls, search functionality, sorting options, and responsive grid display of car cards with proper boolean type for hasFilters.",
+  "frontend/src/pages/CarDetailPage.tsx": "Detailed car view page displaying image gallery, comprehensive specifications, import cost breakdown, and order placement form for authenticated users.",
+  "frontend/src/pages/OrdersPage.tsx": "Order management page showing all orders for admin users or user-specific orders for regular users with status tracking and car details.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation success page displaying order number, confirmation message, and next steps information after successful order placement.",
+  "frontend/src/components/CarCard.tsx": "Reusable car card component displaying car image, make/model/year, price, mileage, and location with hover effects and navigation to detail page.",
+  "frontend/src/components/CarFilters.tsx": "Filter controls component with inputs for make, model, year range, price range, and sort options with clear all functionality.",
+  "frontend/src/components/ImageGallery.tsx": "Image gallery component with main image display and thumbnail grid for navigating through multiple car photos.",
+  "frontend/src/components/SpecificationList.tsx": "Specifications display component showing organized car details including engine, transmission, drivetrain, colors, VIN, mileage, and condition grade.",
+  "frontend/src/components/ImportCostBreakdown.tsx": "Cost breakdown component displaying vehicle price, import fees, and total estimated cost with disclaimer.",
+  "frontend/src/components/OrderForm.tsx": "Order placement form with buyer information fields (name, email, phone, address), validation, profile saving option, and submission handling.",
+  "frontend/src/components/OrderCard.tsx": "Order display card showing order details, car information, buyer details, status badge, and admin status update controls.",
+  "frontend/src/components/OrderStatusBadge.tsx": "Status badge component with color-coded display and icons for different order statuses (pending, confirmed, in transit, delivered).",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including car queries, order management, user profile operations, and role checking with proper TypeScript type casting for UserRole.",
+  "frontend/src/utils/carSorting.ts": "Utility functions for client-side car sorting by price (ascending/descending) and year (newest/oldest).",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring racing red primary color, dark theme optimized for automotive aesthetic, and custom design tokens.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color palette using OKLCH values, sharp border radius, and extended theme for Japanese automotive-inspired design."
+}

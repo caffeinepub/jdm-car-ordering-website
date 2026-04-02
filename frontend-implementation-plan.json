@@ -1,0 +1,223 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "JDM Auto Import Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create car inventory browsing interface with card-based layout displaying JDM cars",
+      "acceptanceCriteria": [
+        "Car listings display in a responsive grid layout",
+        "Each car card shows image, make, model, year, price, and mileage",
+        "Users can view multiple cars without scrolling horizontally on desktop and mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/InventoryPage.tsx",
+          "operation": "create",
+          "description": "Create inventory browsing page with responsive grid layout displaying car cards. Fetch cars using getAllCars backend method. Display car placeholder image from frontend/public/assets/generated/car-placeholder.dim_400x300.png for each card. Show make, model, year, price in USD, and mileage. Use Tailwind CSS for responsive grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4)."
+        },
+        {
+          "path": "frontend/src/components/CarCard.tsx",
+          "operation": "create",
+          "description": "Create reusable car card component accepting Car props. Display car image (using ExternalBlob.getDirectURL() or placeholder from frontend/public/assets/generated/car-placeholder.dim_400x300.png), make, model, year, price formatted as USD currency, and mileage with km label. Make card clickable to navigate to detail view. Apply hover effects and responsive design."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllCars.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch all cars from backend using getAllCars method. Handle loading, error, and success states. Enable caching with appropriate staleTime."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /inventory pointing to InventoryPage component. Add navigation link in the app header/navigation to access inventory browsing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement car detail view with comprehensive information and image gallery",
+      "acceptanceCriteria": [
+        "Clicking a car card navigates to detailed view",
+        "Detail page displays multiple high-quality images",
+        "Specifications and condition details are clearly organized",
+        "Import cost breakdown is visible and itemized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CarDetailPage.tsx",
+          "operation": "create",
+          "description": "Create car detail page accepting carId from route params. Fetch car data using getCar backend method. Display image gallery using ExternalBlob.getDirectURL() for all car images with main image and thumbnails. Show comprehensive specifications (engine, transmission, drivetrain, exterior color, interior color), condition grade, VIN, mileage, location in Japan. Display import cost breakdown section showing base price and import fees with itemized total. Include button to initiate order placement."
+        },
+        {
+          "path": "frontend/src/components/ImageGallery.tsx",
+          "operation": "create",
+          "description": "Create image gallery component accepting array of ExternalBlob images. Display main large image with thumbnail grid below. Allow clicking thumbnails to change main image. Handle empty state gracefully using placeholder from frontend/public/assets/generated/car-placeholder.dim_400x300.png."
+        },
+        {
+          "path": "frontend/src/components/SpecificationList.tsx",
+          "operation": "create",
+          "description": "Create specifications display component accepting Car props. Organize specs in labeled sections: Engine Info, Transmission & Drivetrain, Colors, Condition. Display each field with label and value in a clean layout."
+        },
+        {
+          "path": "frontend/src/components/ImportCostBreakdown.tsx",
+          "operation": "create",
+          "description": "Create import cost breakdown component accepting price and importFees props. Display itemized list showing vehicle price, import fees, and calculated total. Format all amounts as USD currency."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCar.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch single car by ID using getCar backend method. Handle loading, error, and not found states. Accept carId parameter."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /cars/:carId pointing to CarDetailPage component. Ensure CarCard component navigates to this route when clicked."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement order placement functionality with buyer information form",
+      "acceptanceCriteria": [
+        "Users can initiate order from car detail page",
+        "Order form collects required buyer information",
+        "Form validates email and phone number formats",
+        "Submitted orders are stored in backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OrderForm.tsx",
+          "operation": "create",
+          "description": "Create order form component accepting carId prop. Use authorization component requiring user authentication before displaying form. Collect buyer name, email, phone, shipping address fields. Implement email format validation (regex) and phone number validation. Use React Hook Form for form management. On submit, call placeOrder backend method with carId and BuyerInfo. Show success message and navigate to order confirmation on successful submission. Handle error states."
+        },
+        {
+          "path": "frontend/src/hooks/usePlaceOrder.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for placing orders. Call placeOrder backend method with carId and buyerInfo. Invalidate relevant queries on success (orders list). Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation success page displaying order details. Accept orderId from route params or state. Show confirmation message, order number, car details, and next steps information."
+        },
+        {
+          "path": "frontend/src/pages/CarDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add Order Now button that opens OrderForm component in a modal or navigates to order form. Ensure authorization component usage to require login before ordering. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /order-confirmation pointing to OrderConfirmationPage component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create order management interface with status tracking",
+      "acceptanceCriteria": [
+        "Orders display with current status indicator",
+        "Each order shows car details and buyer information",
+        "Status can be updated and persists in backend",
+        "Users can view their order history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "create",
+          "description": "Create orders management page. Use authorization component to restrict access to authenticated users. For admin users, display all orders using getAllOrders backend method. For regular users, filter to show only their own orders. Display orders in a table or card layout with status badges (pending, confirmed, in transit, delivered). Show order date, car make/model, buyer name, and current status. Include status update controls for admin users only."
+        },
+        {
+          "path": "frontend/src/components/OrderCard.tsx",
+          "operation": "create",
+          "description": "Create order display component accepting Order and Car props. Display order ID, date, car details (make, model, year), buyer information, and status badge with color coding (pending: yellow, confirmed: blue, in transit: purple, delivered: green). For admin users, include status update dropdown."
+        },
+        {
+          "path": "frontend/src/components/OrderStatusBadge.tsx",
+          "operation": "create",
+          "description": "Create status badge component accepting OrderStatus enum. Display status with appropriate color coding and icon. Map status values to user-friendly labels (pending: Pending, confirmed: Confirmed, inTransit: In Transit, delivered: Delivered)."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllOrders.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch all orders using getAllOrders backend method. Enable for admin users only. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateOrderStatus.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for updating order status. Call updateOrderStatus backend method with orderId and new status. Invalidate orders queries on success. Restrict to admin users only."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /orders pointing to OrdersPage component. Add navigation link for authenticated users to access their orders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement search and filter functionality for car inventory",
+      "acceptanceCriteria": [
+        "Filter controls are accessible from inventory view",
+        "Multiple filters can be applied simultaneously",
+        "Results update dynamically when filters change",
+        "Sort options reorder the displayed cars"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CarFilters.tsx",
+          "operation": "create",
+          "description": "Create filter controls component with inputs for make (text/dropdown), model (text/dropdown), year range (min/max inputs), and price range (min/max inputs). Include sort dropdown for price (ascending/descending) and year (newest/oldest). Use controlled inputs with state management. Emit filter changes to parent component."
+        },
+        {
+          "path": "frontend/src/hooks/useSearchCars.ts",
+          "operation": "create",
+          "description": "Create React Query hook to search cars using searchCars backend method. Accept filter parameters (make, model, yearRange, priceRange) as arguments. Handle null values for unused filters. Return filtered results."
+        },
+        {
+          "path": "frontend/src/pages/InventoryPage.tsx",
+          "operation": "modify",
+          "description": "Add CarFilters component above the car grid. Manage filter state (make, model, year range, price range, sort option). Switch from useGetAllCars to useSearchCars hook when filters are applied. Apply client-side sorting for sort options. Update grid to display filtered and sorted results dynamically."
+        },
+        {
+          "path": "frontend/src/utils/carSorting.ts",
+          "operation": "create",
+          "description": "Create utility functions for client-side car sorting. Implement sortByPrice (ascending/descending) and sortByYear (newest/oldest). Accept array of Car objects and return sorted array."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design Japanese automotive-inspired visual theme with bold typography and dynamic layouts",
+      "acceptanceCriteria": [
+        "Visual design reflects Japanese automotive aesthetic",
+        "Typography and colors are consistent throughout the application",
+        "Layout supports the premium nature of imported vehicles",
+        "Design works responsively across device sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define custom CSS variables for color palette inspired by Japanese automotive culture avoiding blue and purple. Use colors like racing red (#DC2626), black (#0A0A0A), silver (#9CA3AF), white (#FFFFFF), and orange/yellow accents (#F59E0B). Set base font to bold, modern sans-serif. Apply global styling for Japanese aesthetic including sharp angles and dynamic layouts."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette matching Japanese automotive aesthetic (racing red, black, silver, orange/yellow). Add custom fonts with bold weights for headings. Configure spacing and border radius for sharp, angular design. Avoid blue and purple color values."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component wrapping all pages. Include header with logo from frontend/public/assets/generated/logo.dim_200x60.png, navigation menu, and authentication controls (using authorization component's LoginButton). Add hero section on home route displaying hero banner from frontend/public/assets/generated/hero-banner.dim_1920x600.png with overlay text. Apply consistent spacing, background colors, and Japanese-inspired design elements. Include footer with branding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component. Ensure consistent visual theme across all pages. Set up base route (/) to display hero section with call-to-action linking to inventory."
+        }
+      ]
+    }
+  ]
+}

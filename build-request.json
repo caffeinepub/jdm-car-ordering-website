@@ -1,0 +1,137 @@
+{
+  "kind": "build_request",
+  "title": "Create JDM car ordering website",
+  "projectName": "JDM Auto Import",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a car inventory browsing interface displaying JDM cars available for import from Japan with card-based layout showing car images, make, model, year, price in USD, and mileage",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Car listings display in a responsive grid layout",
+        "Each car card shows image, make, model, year, price, and mileage",
+        "Users can view multiple cars without scrolling horizontally on desktop and mobile"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement car detail view showing comprehensive information including high-resolution photos, specifications (engine, transmission, drivetrain), condition report, and import estimate breakdown",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a car card navigates to detailed view",
+        "Detail page displays multiple high-quality images",
+        "Specifications and condition details are clearly organized",
+        "Import cost breakdown is visible and itemized"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend data model for JDM car inventory with fields for make, model, year, VIN, mileage, price, location in Japan, condition grade, images array, specifications (engine, transmission, drivetrain, exterior color, interior color), and import fees",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores and retrieves car inventory data",
+        "All specified fields are included in the data model",
+        "Data can be queried to return list of available cars"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement order placement functionality allowing users to submit purchase requests for a selected car including buyer contact information (name, email, phone, shipping address)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can initiate order from car detail page",
+        "Order form collects required buyer information",
+        "Form validates email and phone number formats",
+        "Submitted orders are stored in backend"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create order management interface showing list of submitted orders with status tracking (pending, confirmed, in transit, delivered) and order details",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Orders display with current status indicator",
+        "Each order shows car details and buyer information",
+        "Status can be updated and persists in backend",
+        "Users can view their order history"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement search and filter functionality for car inventory allowing users to filter by make, model, year range, price range, and sort by price or year",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filter controls are accessible from inventory view",
+        "Multiple filters can be applied simultaneously",
+        "Results update dynamically when filters change",
+        "Sort options reorder the displayed cars"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a cohesive visual theme inspired by Japanese automotive culture with bold typography, dynamic layouts, and a color palette that evokes precision and performance (avoid blue and purple), ensuring consistency across all pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design reflects Japanese automotive aesthetic",
+        "Typography and colors are consistent throughout the application",
+        "Layout supports the premium nature of imported vehicles",
+        "Design works responsively across device sizes"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must be implemented in a single Motoko actor",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query",
+    "No external payment processing integrations"
+  ],
+  "nonGoals": [
+    "Real-time chat with sellers",
+    "Integration with external shipping APIs",
+    "Auction or bidding functionality",
+    "User authentication beyond Internet Identity"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner featuring iconic JDM sports car silhouette with Japanese cityscape background in dramatic lighting (hero-banner.dim_1920x600.png)",
+      "Placeholder car image for inventory cards showing generic JDM vehicle front three-quarter view (car-placeholder.dim_400x300.png)",
+      "Website logo combining Japanese-inspired typography with automotive element (logo.dim_200x60.png)"
+    ],
+    "edits": []
+  }
+}
